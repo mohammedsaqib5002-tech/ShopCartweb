@@ -1,17 +1,13 @@
-import express from "express";
-import mongoose from "mongoose";
-import cors from "cors";
-import dotenv from "dotenv";
-dotenv.config();
-console.log("JWT SECRET LOADED:", !! process.env.JWT_SECRET);
 
-import authRoutes from "./routes/authRoutes.js";
-import dns from "dns";
-dns.setServers(["8.8.8.8", "1.1.1.1"]);
+const dns = require("dns");
+dns.setServers(["8.8.8.8"]);
 
-const app = express();
+require("dotenv").config();
 
+const mongoose = require("mongoose");
+const app = require("./app");
 
+<<<<<<< HEAD
 const allowedOrigins = [
   "http://localhost:5173",
   "https://shop-cartweb-6hmd-35n47hnjb-mohammedsaqib5002-1985s-projects.vercel.app",
@@ -33,23 +29,31 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
+=======
+console.log("JWT Secret loaded:", Boolean(process.env.JWT_SECRET));
+>>>>>>> 4bdb427 (Complete ShopCartWeb e-commerce backend)
 
 const PORT = process.env.PORT || 5000;
 
-async function startServer() {
-  try {
-    await mongoose.connect(process.env.MONGO_URI);
-
-    console.log("MongoDB Connected Successfully!");
+// Connect to MongoDB and start server
+mongoose
+  .connect(process.env.MONGO_URI)
+  .then(() => {
+    console.log("MongoDB connected successfully!");
 
     app.listen(PORT, () => {
-      console.log(`Server running on port ${PORT}`
-
-      );
+      console.log(`Server running on port ${PORT}`);
     });
+<<<<<<< HEAD
   } catch (error) {
     console.error("Server startup failed:", error.message);
   }
 }
 
 startServer();
+=======
+  })
+  .catch((error) => {
+    console.error("MongoDB connection failed:", error.message);
+  });
+>>>>>>> 4bdb427 (Complete ShopCartWeb e-commerce backend)
